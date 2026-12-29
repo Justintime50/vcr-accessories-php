@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
+        # TODO: Add PHP 8.6 once php-vcr supports it (https://github.com/php-vcr/php-vcr/issues/515)
         php-version: ['8.3', '8.4', '8.5']
     steps:
       - uses: justintime50/composite-actions/bootstrap-php@v1
