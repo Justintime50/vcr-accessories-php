@@ -3,7 +3,6 @@
 namespace VCRAccessories;
 
 use VCR\VCR;
-use VCRAccessories\CassetteExpiration;
 
 class CassetteSetup
 {

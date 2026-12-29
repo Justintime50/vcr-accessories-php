@@ -1,4 +1,6 @@
+* text=auto
 .gitattributes export-ignore
+tests/cassettes/** -diff linguist-generated
 .github        export-ignore
 .gitignore     export-ignore
 *.cache        export-ignore

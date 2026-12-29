@@ -27,9 +27,10 @@ class CassetteExpiration
             $currentTimestamp = time();
 
             if ($currentTimestamp > $expirationTimestamp) {
-                $message = "$fullCassettePath is older than $expirationDays days and has expired. Please re-record the cassette."; // phpcs:ignore
+                $message = "$fullCassettePath is older than $expirationDays days and has expired."
+                    . ' Please re-record the cassette.';
 
-                if ($error === true) {
+                if ($error) {
                     throw new CassetteExpirationException($message);
                 } else {
                     error_log($message);
