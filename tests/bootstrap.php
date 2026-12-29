@@ -21,12 +21,12 @@ define('SCRUBBERS', [
 VCRCleaner::enable([
     'response' => [
         'bodyScrubbers' => [
-            function ($responseBody) {
+            function (string $responseBody): string {
                 $responseBodyJson = json_decode($responseBody, true);
                 $responseBodyEncoded = CassetteScrubber::scrubCassette(SCRUBBERS, $responseBodyJson);
 
                 // Re-encode the data so we can properly store it in the cassette
-                return json_encode($responseBodyEncoded);
+                return json_encode($responseBodyEncoded, JSON_THROW_ON_ERROR);
             }
         ],
     ],
