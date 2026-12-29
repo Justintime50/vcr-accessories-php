@@ -10,11 +10,6 @@ class CassetteExpiration
 {
     /**
      * Checks for an expired cassette and warns if it is too old and must be re-recorded.
-     *
-     * @param string $cassetteName
-     * @param int $expirationDays
-     * @param bool $error
-     * @return void
      */
     public static function checkExpiredCassette(string $cassetteName, int $expirationDays, bool $error = false): void
     {

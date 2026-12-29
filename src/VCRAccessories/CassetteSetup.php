@@ -8,8 +8,6 @@ class CassetteSetup
 {
     /**
      * Runs all the logic required to setup a VCR test.
-     *
-     * @return void
      */
     public static function setupVcrTests(): void
     {
@@ -18,8 +16,6 @@ class CassetteSetup
 
     /**
      * Runs all the logic required to teardown a VCR test.
-     *
-     * @return void
      */
     public static function teardownVcrTests(): void
     {
@@ -29,11 +25,6 @@ class CassetteSetup
 
     /**
      * Inserts a cassette for use in tests and checks if it's expired.
-     *
-     * @param string $cassetteName
-     * @param int|null $expirationDays
-     * @param bool $expirationError
-     * @return void
      */
     public static function setupCassette(
         string $cassetteName,
@@ -49,9 +40,6 @@ class CassetteSetup
 
     /**
      * Sets up the cassette directory if it does not yet exist.
-     *
-     * @param string $cassetteDir
-     * @return void
      */
     public static function setupCassetteDirectory(string $cassetteDir): void
     {
