@@ -11,27 +11,30 @@
   ],
   "scripts": {
     "clean": "rm -rf bin build clover.html vendor .*.cache *.cache",
-    "coverage": "XDEBUG_MODE=coverage ./bin/phpunit --coverage-html clover.html --coverage-clover build/logs/clover.xml && ./bin/coverage-check build/logs/clover.xml 72 --only-percentage",
+    "coverage": "XDEBUG_MODE=coverage ./bin/phpunit --coverage-html clover.html --coverage-clover build/logs/clover.xml && ./bin/coverage-check build/logs/clover.xml 90 --only-percentage",
     "fix": "./bin/phpcbf --standard=./vendor/justintime50/styles/src/php/phpcs.xml .",
     "lint": "./bin/phpcs --standard=./vendor/justintime50/styles/src/php/phpcs.xml .",
     "phpstan": "./bin/phpstan analyse --memory-limit=2G",
     "test": "./bin/phpunit"
   },
   "require": {
-    "php": "^8.1",
+    "php": "^8.3",
     "allejo/php-vcr-sanitizer": "^1.1",
     "php-vcr/php-vcr": "^1.8.2"
   },
   "require-dev": {
-    "justintime50/styles": "^0.6.0",
-    "phpunit/phpunit": "^9.0",
+    "justintime50/styles": "^0.13.2",
+    "phpunit/phpunit": "^12.5",
     "rregeer/phpunit-coverage-check": "^0.3.1",
-    "squizlabs/php_codesniffer": "^3.10",
+    "squizlabs/php_codesniffer": "^4.0",
     "guzzlehttp/guzzle": "^7.5",
-    "phpstan/phpstan": "^1.12"
+    "phpstan/phpstan": "^2.4"
   },
   "config": {
-    "bin-dir": "bin"
+    "bin-dir": "bin",
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
   },
   "autoload": {
     "psr-4": {
@@ -40,7 +43,7 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "VCR\\Tests\\": "tests/VCRAccessories/"
+      "VCRAccessories\\Tests\\VCRAccessories\\": "tests/VCRAccessories/"
     }
   }
 }

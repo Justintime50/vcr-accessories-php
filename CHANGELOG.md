@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v0.5.0 (2026-12-29)
+
+- BREAKING: Drops support for PHP 8.1 and 8.2, requiring PHP 8.3 or later
+- Fixes scrubbing of nested values when their parent also contains a scrubbed key
+- Updates development dependencies and tests cassette expiration warnings and errors
+
 ## v0.4.0 (2025-12-30)
 
 - Adds support for PHP 8.4 and 8.5

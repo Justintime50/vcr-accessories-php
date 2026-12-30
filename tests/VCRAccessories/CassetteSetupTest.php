@@ -9,11 +9,20 @@ class CassetteSetupTest extends TestCase
 {
     public function testSetupCassetteDirectory(): void
     {
-        $mockDir = 'tests/mock';
-        CassetteSetup::setupCassetteDirectory($mockDir);
+        $rootDir = CASSETTE_DIR . '/mock';
+        $mockDir = $rootDir . '/nested';
+        $this->assertDirectoryDoesNotExist($mockDir);
 
-        // TODO: Mock the creation of the directory
-        $this->assertTrue(is_dir($mockDir));
+        CassetteSetup::setupCassetteDirectory($mockDir);
+        $this->assertDirectoryExists($mockDir);
+
+        // Setting up an existing directory preserves its contents
+        touch($mockDir . '/existing.yaml');
+        CassetteSetup::setupCassetteDirectory($mockDir);
+        $this->assertFileExists($mockDir . '/existing.yaml');
+
+        unlink($mockDir . '/existing.yaml');
         rmdir($mockDir);
+        rmdir($rootDir);
     }
 }

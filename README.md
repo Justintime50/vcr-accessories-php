@@ -83,8 +83,8 @@ public static function tearDownAfterClass(): void
 public function myTest()
 {
     CassetteSetup::setupCassette(
-        cassetteName: 'nameOfCassette.yaml', 
-        expirationDays: 180, 
+        cassetteName: 'nameOfCassette.yaml',
+        expirationDays: 180,
         expirationError: true
     );
 

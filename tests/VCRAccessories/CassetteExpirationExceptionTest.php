@@ -8,17 +8,13 @@ use VCRAccessories\CassetteExpirationException;
 class CassetteExpirationExceptionTest extends TestCase
 {
     /**
-     * Tests that we construct a CassetteExpirationException correctly.
-     *
-     * @return void
+     * Test that CassetteExpirationException retains its message.
      */
-    public function testAllAccessories()
+    public function testAllAccessories(): void
     {
-        try {
-            throw new CassetteExpirationException('Cassette has expired!');
-            $this->assertFalse(true); // @phpstan-ignore-line
-        } catch (CassetteExpirationException $error) {
-            $this->assertEquals('Cassette has expired!', $error->getMessage());
-        }
+        $this->expectException(CassetteExpirationException::class);
+        $this->expectExceptionMessage('Cassette has expired!');
+
+        throw new CassetteExpirationException('Cassette has expired!');
     }
 }

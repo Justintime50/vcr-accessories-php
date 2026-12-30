@@ -8,13 +8,10 @@ use VCRAccessories\CassetteScrubber;
 class CassetteScrubberTest extends TestCase
 {
     /**
-     * Tests that we can determine if a PHP "item" is a list or not.
-     *
-     * @return void
+     * Tests that sensitive keys are scrubbed throughout objects and lists.
      */
-    public function testScrubCassette()
+    public function testScrubCassette(): void
     {
-
         $scrubbers = [
             ['phone', '<REDACTED>'],
             ['secret', '<TOP SECRET>'],
@@ -41,5 +38,25 @@ class CassetteScrubberTest extends TestCase
             '[{"name":"John","age":64,"phone":"<REDACTED>","children":[{"name":"Sussy","age":22,"phone":"<REDACTED>","secret":"<TOP SECRET>"}]}]', // phpcs:ignore
             json_encode($scrubbedData)
         );
+
+        // Nested values are scrubbed even when their parent also contains a scrubbed key
+        $nested = [
+            'phone' => 1234567890,
+            'children' => [
+                'first' => ['phone' => 9876543210, 'name' => 'Jane'],
+            ],
+        ];
+        $expected = [
+            'phone' => '<REDACTED>',
+            'children' => [
+                'first' => ['phone' => '<REDACTED>', 'name' => 'Jane'],
+            ],
+        ];
+        $this->assertSame($expected, CassetteScrubber::scrubCassette($scrubbers, $nested));
+        $this->assertSame(
+            [$expected, 'unchanged'],
+            CassetteScrubber::scrubCassette($scrubbers, [$nested, 'unchanged'])
+        );
+        $this->assertNull(CassetteScrubber::scrubCassette($scrubbers, null));
     }
 }
